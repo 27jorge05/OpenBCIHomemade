@@ -12,12 +12,23 @@ El perfil predeterminado `realistic` mezcla ritmos delta, theta, alpha y beta co
 ruido multibanda, correlación espacial, deriva, red de 50 Hz, parpadeos, fuga
 cardíaca y ráfagas musculares. No es EEG clínico ni sustituye una medición real.
 
+## Interfaz de control
+
+```bash
+./run-control.sh
+```
+
+Permite elegir Cyton/Daisy, perfil básico/realista, 1–16 salidas independientes,
+velocidad y escalas de amplitud, ruido, artefactos, red y frecuencia alfa. Cada
+salida aparece como `/tmp/virtual-cyton-UID-N` y recibe paquetes idénticos. La
+tabla muestra también el PTY resuelto y métricas de ejecución.
+
 ## Ejecutar
 
 Requiere Linux o macOS (usa pseudo-terminales del sistema):
 
 ```bash
-python3 -m virtual_cyton.simulator
+python3 -m virtual_cyton.simulator --outputs 2
 ```
 
 La primera linea muestra un puerto parecido a `/dev/pts/5`. En otra terminal:

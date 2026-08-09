@@ -8,10 +8,10 @@ import sys
 import termios
 import tty
 
-from virtual_cyton.protocol import PACKET_SIZE, START_BYTE, decode_packet
+from virtual_cyton.protocol import PACKET_SIZE, START_BYTE, decodePacket
 
 
-def read_exact(fd: int, size: int) -> bytes:
+def readExact(fd: int, size: int) -> bytes:
     data = bytearray()
     while len(data) < size:
         data.extend(os.read(fd, size - len(data)))
@@ -27,25 +27,25 @@ def main() -> int:
     tty.setraw(fd, termios.TCSANOW)
     os.write(fd, b"b")
     try:
-        pending_lower: tuple[int, list[int]] | None = None
+        pendingLower: tuple[int, list[int]] | None = None
         shown = 0
         while shown < 20:
-            while read_exact(fd, 1)[0] != START_BYTE:
+            while readExact(fd, 1)[0] != START_BYTE:
                 pass
-            number, channels, accel = decode_packet(bytes((START_BYTE,)) + read_exact(fd, PACKET_SIZE - 1))
+            number, channels, accel = decodePacket(bytes((START_BYTE,)) + readExact(fd, PACKET_SIZE - 1))
             if not args.daisy:
                 print(f"muestra={number:3d} ch1={channels[0]:7d} ch2={channels[1]:7d} accel={accel}")
                 shown += 1
             elif number & 1:
-                pending_lower = (number, channels)
-            elif pending_lower is not None and number == (pending_lower[0] + 1) & 0xFF:
-                all_channels = pending_lower[1] + channels
+                pendingLower = (number, channels)
+            elif pendingLower is not None and number == (pendingLower[0] + 1) & 0xFF:
+                allChannels = pendingLower[1] + channels
                 print(
-                    f"muestra16={shown:3d} ch1={all_channels[0]:7d} "
-                    f"ch8={all_channels[7]:7d} ch9={all_channels[8]:7d} "
-                    f"ch16={all_channels[15]:7d} accel={accel}"
+                    f"muestra16={shown:3d} ch1={allChannels[0]:7d} "
+                    f"ch8={allChannels[7]:7d} ch9={allChannels[8]:7d} "
+                    f"ch16={allChannels[15]:7d} accel={accel}"
                 )
-                pending_lower = None
+                pendingLower = None
                 shown += 1
     finally:
         os.write(fd, b"s")
