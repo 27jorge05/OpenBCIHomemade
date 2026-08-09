@@ -1,0 +1,22 @@
+# Local backup copies: never upload these with the workspace.
+/copia/
+/copia cython.zip
+
+# Large modified OpenBCI/Processing distribution kept only on this machine.
+/openbci-gui-virtual-port/
+
+# Workspace-local agent configuration.
+/.agents/
+/.codex/
+
+# Common generated files anywhere in the workspace.
+**/__pycache__/
+**/*.py[cod]
+**/.pytest_cache/
+**/.venv/
+**/.local_packages/
+**/*.log
+**/.DS_Store
+
+/.git.empty-backup/
+**/.git.subrepo-backup/

@@ -1,0 +1,19 @@
+{
+  "folders": [
+    {
+      "name": "Virtual Cyton Dongle",
+      "path": "virtual-cyton-dongle"
+    },
+    {
+      "name": "Homemade OpenBCI GUI",
+      "path": "homemade-openbci-gui"
+    }
+  ],
+  "settings": {
+    "python.terminal.activateEnvironment": true,
+    "files.exclude": {
+      "**/__pycache__": true,
+      "**/*.pyc": true
+    }
+  }
+}
